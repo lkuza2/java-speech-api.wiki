@@ -1,0 +1,2 @@
+# Examples
+Examples for the java-speech-api project are uploaded to the api-example branch.  The source is updated regularly to include all features of the most current STABLE (tagged) release of the API.  The source does not come with the required libraries to compile/run it (although the pre-compiled file in the Downloads tab does).  You must include this API and the JLayer API manually to compile/run the project.
