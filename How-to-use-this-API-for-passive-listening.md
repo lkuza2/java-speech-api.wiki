@@ -66,3 +66,71 @@ public class RecognitionMain {
      }
  }
 ```
+
+You may also want to use a boolean array for increased accuracy by removing false positives, negatives, and too short segments of speech.
+
+```
+import java.util.Arrays;
+
+import javax.speech.recognition.Recognizer;
+
+import javaFlacEncoder.FLACFileWriter;
+
+
+import com.darkprograms.speech.microphone.MicrophoneAnalyzer;
+
+public class Test2 {
+	private final static MicrophoneAnalyzer microphone = new MicrophoneAnalyzer(FLACFileWriter.FLAC);
+
+
+	public static void main(String[] args){
+		ambientListening();
+	}
+
+	public static void ambientListening(){
+		String filename = "wav.test";
+		try{
+			microphone.captureAudioToFile(filename);
+		}
+		catch(Exception ex){
+			ex.printStackTrace();
+			return;
+		}
+		final int SILENT = microphone.calculateAudioVolume(20);
+		boolean hasSpoken = false;
+		boolean[] speaking = new boolean[10];
+		Arrays.fill(speaking, false);
+		for(int i = 0; i<100; i++){
+			for(int x = speaking.length-1; x>1; x--){
+				speaking[x] = speaking[x-1];
+			}
+			int frequency = microphone.getFrequency();
+			int volume = microphone.getAudioVolume();
+			speaking[0] = frequency<255 && volume>SILENT && frequency>85;
+			System.out.println(speaking[0]);
+			boolean totalValue = false;
+			for(boolean bool: speaking){
+				totalValue = totalValue || bool;
+			}
+			//if(speaking[0] && speaking[2] && speaking[3] && microphone.getAudioVolume()>10){
+			if(totalValue && microphone.getAudioVolume()>20){	
+				hasSpoken = true;
+			}
+			if(hasSpoken && !totalValue){
+				try {
+					Thread.sleep(100);
+				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				break;
+			}
+		}
+		if(hasSpoken){
+	    Recognizer rec = new Recognizer(Recognizer.Languages.ENGLISH_US);
+	    GoogleResponse out = rec.getRecognizedDataForWave(filename);
+		}
+		ambientListening();
+	}
+}
+```
