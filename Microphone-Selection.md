@@ -53,7 +53,7 @@ There are several manners to present this data to the user. I would recommend us
 	 * @author Aaron Gokaslan (Skylion)
 	 * @return The generated hashmap
 	 */
-	public static HashMap<String, Line.Info> enumerateMicrophone(){
+	public static HashMap<String, Line.Info> enumerateMicrophones(){
 		HashMap<String, Line.Info> out = new HashMap<String, Line.Info>();
 		Mixer.Info[] mixerInfos = AudioSystem.getMixerInfo();
 		for (Mixer.Info info: mixerInfos){
