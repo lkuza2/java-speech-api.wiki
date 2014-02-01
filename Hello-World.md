@@ -1,4 +1,4 @@
-# Example code
+# Speech Recognizer
      
      import java.io.File;
      import javaFlacEncoder.FLACFileWriter;
@@ -60,3 +60,21 @@
 	}
 
     }
+
+# Speech Synthesizer
+	public static void talk(String text){
+		String language = "auto";//Uses language autodetection
+		//If you want to specify a language use the ISO code for your country. Ex: en-us
+		/*If you are unsure of this code, use the Translator class to automatically detect based off of
+		* Either text from your language or your system settings.
+		*/
+		Synthesiser synth = new Synthesiser(language);
+		try {
+			InputStream is = synth.getMP3Data("Hello World!");
+			//TODO Use any Java MP3 Implementation to play back the AudioFile from the InputStream.
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			System.out.println("Error");
+			e.printStackTrace();
+			return;
+		}
