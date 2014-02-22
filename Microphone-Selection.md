@@ -70,7 +70,7 @@ There are several manners to present this data to the user. I would recommend us
 Such a hashmap simplifies the microphone selection process for the end user. Feel free to add any implementations of microphone selection processes to this wiki.
 
 
-##Alternate Front End Transformation Example
+##Alternative Front End Transformation Example
 The following is an example of an extension of the JPanel which allows the user to choose a specific mixer. The TargetDataLine can then be obtained from the mixer. Instead of using a JCombobox, this JPanel uses radio buttons. 
     /**
      * This is an input panel specifically designed to create a selection method for each microphone.
