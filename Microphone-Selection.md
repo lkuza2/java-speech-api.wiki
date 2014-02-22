@@ -23,7 +23,7 @@ First, if you are selecting a specific microphone, you will need to know the pro
 		for (Mixer.Info info: mixerInfos){
 			Mixer m = AudioSystem.getMixer(info);
 			Line.Info[] lineInfos = m.getTargetLineInfo();
-			if(lineInfos.length>=1){//Only prints out info is it is a Microphone
+			if(lineInfos.length>=1 && lineInfos[0].getLineClass().equals(TargetDataLine.class)){//Only prints out info is it is a Microphone
 				System.out.println("Line Name: " + info.getName());//The name of the AudioDevice
 				System.out.println("Line Description: " + info.getDescription());//The type of audio device
 				for (Line.Info lineInfo:lineInfos){
