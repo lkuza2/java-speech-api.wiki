@@ -72,14 +72,15 @@ Such a hashmap simplifies the microphone selection process for the end user. Fee
 
 ##Alternative Front End Transformation Example
 The following is an example of an extension of the JPanel which allows the user to choose a specific mixer. The TargetDataLine can then be obtained from the mixer. Instead of using a JCombobox, this JPanel uses radio buttons. 
-    /**
-     * This is an input panel specifically designed to create a selection method for each microphone.
-     * In this case, a microphone is defined as mixer and not a specific target data line for sake of
-     * end user simplicity. This class extends JPanel and fires property change listeners when the
-     * user selects a new mixer.
-     * @author Aaron Gokaslan
-     * This class was inspired by TarsosDSP.
-     */
+     
+     /**
+      * This is an input panel specifically designed to create a selection method for each microphone.
+      * In this case, a microphone is defined as mixer and not a specific target data line for sake of
+      * end user simplicity. This class extends JPanel and fires property change listeners when the
+      * user selects a new mixer.
+      * @author Aaron Gokaslan
+      * This class was inspired by TarsosDSP.
+      */
     
     import java.awt.BorderLayout;
     import java.awt.Dimension;
