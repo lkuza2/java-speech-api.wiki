@@ -17,4 +17,7 @@ The J.A.R.V.I.S. Speech API is designed to be simple and efficient, using the sp
 * [Passive Listening](https://github.com/The-Shadow/java-speech-api/wiki/How-to-use-this-API-for-passive-listening)
 * [Duplex - Hello World](https://github.com/The-Shadow/java-speech-api/wiki/Duplex---Hello-World)
 
+##Other Useful Links
+* [Supported Languages](https://github.com/The-Shadow/java-speech-api/wiki/Supported-Languages-and-Locales)
+
 Feel free to contribute your own coding examples and applications to this wiki. All (useful) contributions are welcome.
