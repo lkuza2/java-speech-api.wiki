@@ -134,3 +134,7 @@ public class Test2 {
 	}
 }
 ```
+
+## Method 4: getLevel from TargetDataLine
+One can also get the level of the target data line to determine the current volume. This is great for adding a noise level visualization. Click [here](https://github.com/The-Shadow/java-speech-api/wiki/How-to-get-the-level-of-the-TargetDataLine%3F) for more information.
+
