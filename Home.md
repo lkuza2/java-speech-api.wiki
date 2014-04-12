@@ -16,6 +16,7 @@ The J.A.R.V.I.S. Speech API is designed to be simple and efficient, using the sp
 * [Microphone Selection](https://github.com/The-Shadow/java-speech-api/wiki/Microphone-Selection)
 * [Passive Listening](https://github.com/The-Shadow/java-speech-api/wiki/How-to-use-this-API-for-passive-listening)
 * [Duplex - Hello World](https://github.com/The-Shadow/java-speech-api/wiki/Duplex---Hello-World)
+* [Implementing getLevel() on TargetDataLine](https://github.com/The-Shadow/java-speech-api/wiki/How-to-get-the-level-of-the-TargetDataLine%3F)
 
 ##Other Useful Links
 * [Supported Languages](https://github.com/The-Shadow/java-speech-api/wiki/Supported-Languages-and-Locales)
