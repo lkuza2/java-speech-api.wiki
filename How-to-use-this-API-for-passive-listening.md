@@ -96,7 +96,7 @@ public class Test2 {
 			ex.printStackTrace();
 			return;
 		}
-		final int SILENT = microphone.calculateAudioVolume(20);
+		final int SILENT = microphone.getAudioVolume();
 		boolean hasSpoken = false;
 		boolean[] speaking = new boolean[10];
 		Arrays.fill(speaking, false);
