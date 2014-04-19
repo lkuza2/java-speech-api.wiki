@@ -29,6 +29,7 @@
 		try {
 			System.out.println("Recording...");
 			Thread.sleep(5000);//In our case, we'll just wait 5 seconds.
+                        mic.close();
 		} catch (InterruptedException ex) {
 			// TODO Auto-generated catch block
 			ex.printStackTrace();
