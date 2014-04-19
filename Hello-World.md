@@ -42,7 +42,7 @@
 		//Although auto-detect is avalible, it is recommended you select your region for added accuracy.
 		try {
 			int maxNumOfResponses = 4;
-			GoogleResponse response = recognizer.getRecognizedDataForFlac(file, maxNumOfResponses);
+			GoogleResponse response = recognizer.getRecognizedDataForFlac(file, maxNumOfResponses, (int)mic.getAudioFormat().getSampleRate());
 			System.out.println("Google Response: " + response.getResponse());
 			System.out.println("Google is " + Double.parseDouble(response.getConfidence())*100 + "% confident in"
 					+ " the reply");
