@@ -66,8 +66,7 @@
 	public static void talk(String text){
 		//String language = "auto";//Uses language autodetection
                 //** NOTE THE LANGUAGE DETECTION ALGORITHM IS BROKEN. You must specify the language!**//
-	        String language = "en-us";//English (US) language code	
-//If you want to specify a language use the ISO code for your country. Ex: en-us
+	        String language = "en-us";//English (US) language code	 //If you want to specify a language use the ISO code for your country. Ex: en-us
 		/*If you are unsure of this code, use the Translator class to automatically detect based off of
 		* Either text from your language or your system settings.
 		*/
