@@ -9,64 +9,62 @@ Just use the MicrophoneAnalyzer class and getAudioVolume() method. When the volu
 
 ##Method 3: (Recommended)
 What if you have a low signal to noise ratio? (In other words a lot of background noise?) While most programs employ spectral subtraction to amplify this effect, the developer of this project do not know enough about it to implement it at this time(any help, information or code on this topic is welcome). Instead, just analyze the frequency. Even the highest of squeakers do not have voices above 400hz typically so only send the data if the sound is above the volume threshold and below 400hz, (optionally above 50hz as well, but the frequency detection gets inaccurate around that level with current implementations). Here is some example code:
-```
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.RandomAccessFile;
 
+import java.io.*;
 import javax.sound.sampled.AudioFileFormat;
+import com.darkprograms.speech.*;
+import javaFlacEncoder.FLACFileWriter;
 
-import com.darkprograms.speech.recognizer.GoogleResponse;
-import com.darkprograms.speech.recognizer.Recognizer;
+public class ambientListening{
 
-public class RecognitionMain {
+	public static void ambientListeningLoop(String[] args) {
+		MicrophoneAnalyzer mic = new MicrophoneAnalyzer(FLACFileWriter.FLAC);
+		mic.setAudioFile(new File("AudioTestNow.flac"));
+		while(true){
+			mic.open();
+			final int THRESHOLD = 8;
+			int volume = mic.getAudioVolume();
+			boolean isSpeaking = (volume > THRESHOLD);
+			if(isSpeaking){
+				try {
+					System.out.println("RECORDING...");
+					mic.captureAudioToFile(mic.getAudioFile());//Saves audio to file.
+					do{
+						Thread.sleep(1000);//Updates every second
+					}
+					while(mic.getAudioVolume() > THRESHOLD);
+					System.out.println("Recording Complete!");
+					System.out.println("Recognizing...");
+					Recognizer rec = new Recognizer(Recognizer.Languages.AUTO_DETECT);
+					GoogleResponse response = rec.getRecognizedDataForFlac(mic.getAudioFile(), 3);
+					displayResponse(response);//Displays output in Console
+					System.out.println("Looping back");//Restarts loops
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+					System.out.println("Error Occured");
+				}
+				finally{
+					mic.close();//Makes sure microphone closes on exit.
+				}
+			}
+		}
+	}
 
-    public static void main(String[] args)  {
-         try{
-              ambientListening();
-         }
-         catch(Exception e){
-             e.printStackTrace();
-         }
-     }
-     private static final  MicrophoneAnalyzer mic = new MicrophoneAnalyzer(AudioFileFormat.Type.WAVE);
-     private static void ambientListening() throws Exception{
-         String filename = "test.wav";//Your Desired FileName
-         mic.open();
-         mic.captureAudioToFile(filename);//Rewrites a 10 second minimum audio clip over and over again.
-         final int THRESHOLD = 10;//YOUR THRESHOLD VALUE.
-         int ambientVolume = mic.getAudioVolume();//
-         int speakingVolume = -2;
-         boolean speaking = false;
-             for(int i = 0; i<1||speaking; i++){
-                 int volume = mic.getAudioVolume();
-                System.out.println(volume);
-                 if(volume>ambientVolume+THRESHOLD){
-                     //mic.captureAudioToFile(filename);//You will want to keep a buffer most likely to
-                     speakingVolume = volume;         //That the first few words aren't cut off in speech
-                     speaking = true;                 //If you aren't concerned about that record here.
-                     Thread.sleep(1000);
-                     System.out.println("SPEAKING");
-                 }
-                if(speaking && volume+THRESHOLD<speakingVolume){
-                      break;
-                 }
-                 Thread.sleep(200);//Your refreshRate
-             }
-               mic.close();
-             //You can also measure the volume across the entire file if you want
-             //to be resource intensive.
-             if(!speaking){
-                  ambientListening();
-             }
-         Recognizer rec = new Recognizer(Recognizer.Languages.ENGLISH_US);
-         GoogleResponse out = rec.getRecognizedDataForWave(filename);
-         System.out.println(out.getResponse());
-        ambientListening();
-     }
- }
-```
-
+	private static void displayResponse(GoogleResponse gr){
+		if(gr.getResponse() == null){
+			System.out.println((String)null);
+			return;
+		}
+		System.out.println("Google Response: " + gr.getResponse());
+		System.out.println("Google is " + Double.parseDouble(gr.getConfidence())*100 + "% confident in"
+				+ " the reply");
+		System.out.println("Other Possible responses are: ");
+		for(String s: gr.getOtherPossibleResponses()){
+			System.out.println("\t" + s);
+		}
+	}	
+}
 You may also want to use a boolean array for increased accuracy by removing false positives, negatives, and too short segments of speech.
 
 ```
