@@ -26,7 +26,8 @@ The answer is continuous recognition. One can constantly write bytes of data and
     			Thread.sleep(10000);//Records for 10 seconds
     			mic.close();//Stops recording
     			//Sends 10 second voice recording to Google
-    			dup.recognize(mic.getAudioFile(), (int)mic.getAudioFormat().getSampleRate());
+    			Byte[] data = Files.read(mic.getAudioFile());//Saves data into memory.
+                        dup.recognize(data, (int)mic.getAudioFormat().getSampleRate());
     			mic.getAudioFile().delete();//Deletes Buffer file
     			//REPEAT
     		}
