@@ -6,7 +6,7 @@ The answer is continuous recognition. One can constantly write bytes of data and
 ## Public Key
 Gilesdemey has graciously offered up an API key that seems to work with unlimited requests. We do not condone the use of this key in anyway whatsoever. This key may cease to function at any time. 
 
-The key is `AIzaSyCnl6MRydhw_5fLXIdASxkLJzcJh5iX0M4`
+The key is `AIzaSyBOti4mM-6x9WDnZIjIeyEU21OpBXqWBgw`
 
 ## Example Code
     public static void main(String[] args){
