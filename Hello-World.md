@@ -1,4 +1,5 @@
-# Speech Recognizer (DEPRECATED!!! DO NOT USE. WILL NOT WORK) Instead use [this example.](https://github.com/The-Shadow/java-speech-api/wiki/Duplex---Hello-World)
+# Speech Recognizer (DEPRECATED) 
+##Instead use [this example.](https://github.com/The-Shadow/java-speech-api/wiki/Duplex---Hello-World)
      
      import java.io.File;
      import javaFlacEncoder.FLACFileWriter;
