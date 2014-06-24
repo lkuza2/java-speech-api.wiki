@@ -3,7 +3,7 @@
 
 The answer is continuous recognition. One can constantly write bytes of data and receive them simultaneously. The best use of a such a feature would be for continuous recognition like in Google Glass or similar projects. While this is not an officially supported Google Speech API, it still requires an API key. But for some reason or another, all the Google Speech API keys work across all Speech APIs. One can sign up for an API key but following [this](http://www.chromium.org/developers/how-tos/api-keys) method. Additionally, one can try to hijack one of Google's own API keys. Officially, we do not condone this as abusing API keys is programmatically sinful. Nevertheless, if one needs limitless access, one might have to resort to these methods.
 
-##Note: The Recognizer Chunked class behaves virtually identically to this class. 
+##Note: The RecognizerChunked class behaves virtually identically to this class. 
 ### The code below will work with RecognizerChunked as well.
 
 ## Example Code
