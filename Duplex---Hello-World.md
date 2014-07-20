@@ -39,3 +39,26 @@ The answer is continuous recognition. One can constantly write bytes of data and
     		}
     	}
     }
+
+##Streaming Audio directly to the Duplex API
+This function is experimental and unique to the Duplex endpoint. Allows for mic data to be directly streamed to the API. This would be the main reason to use the Duplex API over the V2 chunked output endpoint.
+
+		Microphone mic = new Microphone(FLACFileWriter.FLAC);
+		MicDuplex duplex = new MicDuplex(YOUR_API_KEY);
+		duplex.addResponseListener(new GSpeechResponseListener(){// Adds the listener
+			public void onResponse(GoogleResponse gr){
+				System.out.println("Google thinks you said: " + gr.getResponse());
+				System.out.println("with " + 
+						((gr.getConfidence()!=null)?(Double.parseDouble(gr.getConfidence())*100):null) 
+						+ "% confidence.");
+				System.out.println("Google also thinks that you might have said:" 
+						+ gr.getOtherPossibleResponses());
+			}
+		});
+		//mic.open();//Optional Duplex Will Open the Mic if not already open
+		try{
+			duplex.recognize(mic.getTargetDataLine(), mic.getAudioFormat());//Recognition done here.
+		}
+		catch(Exception ex){
+			ex.printStackTrace();
+		}
