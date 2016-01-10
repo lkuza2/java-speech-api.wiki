@@ -1,7 +1,7 @@
 Note: Google is constantly adding support for languages so this list may be out of date. If you find a language that does not work or in fact does work please add the language to this page. Alternatively, if you fully supported locales such as (en-UK) please add them to this page as well.
 
 ***
-# Synthesiser
+# Synthesiser (As of April 6th, 2014)
 <table>
 <tr><td>Language:</td><td>Supported:</td></tr>
 <tr><td>Albanian(sq)</td><td>true</td></tr>
