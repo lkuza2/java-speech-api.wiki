@@ -1,5 +1,6 @@
-# Speech Recognizer (DEPRECATED) 
-##Instead use [this example.](https://github.com/The-Shadow/java-speech-api/wiki/Duplex---Hello-World)
+# Speech Recognize
+##We recommend using [this example](https://github.com/The-Shadow/java-speech-api/wiki/Duplex---Hello-World) when using live human speech.
+##Disclaimer: The API does change from time to time and these examples may become out of date. Please consult the JavaDoc for the latest information on using this API. 
      
      import java.io.File;
      import javaFlacEncoder.FLACFileWriter;
@@ -39,7 +40,7 @@
 		mic.close();//Ends recording and frees the resources
 		System.out.println("Recording stopped.");
 		
-		Recognizer recognizer = new Recognizer(Recognizer.Languages.ENGLISH_US);//Specify your language here.
+		Recognizer recognizer = new Recognizer(Recognizer.Languages.ENGLISH_US, "INSERT_YOU_API_KEY"); //Specify your language here.
 		//Although auto-detect is avalible, it is recommended you select your region for added accuracy.
 		try {
 			int maxNumOfResponses = 4;
@@ -66,7 +67,7 @@
 # Speech Synthesizer
 	public static void talk(String text){
 		//String language = "auto";//Uses language autodetection
-                //** NOTE THE LANGUAGE DETECTION ALGORITHM IS BROKEN. You must specify the language!**//
+                //** While the API can detect language by itself, this is reliant on the Google Translate API which is prone to breaking. For maximum stability, please specify the language.**//
 	        String language = "en-us";//English (US) language code	 //If you want to specify a language use the ISO code for your country. Ex: en-us
 		/*If you are unsure of this code, use the Translator class to automatically detect based off of
 		* Either text from your language or your system settings.
