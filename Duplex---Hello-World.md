@@ -62,3 +62,7 @@ This function is experimental and unique to the Duplex endpoint. Allows for mic 
 		catch(Exception ex){
 			ex.printStackTrace();
 		}
+
+#FAQ
+##Why am I getting a 403 error?
+If you are getting a 403 error, your API key is likely incorrect. Please ensure that it is correct, and valid. Check to make sure that on the your API dashboard, that the number of requests has increased. If it is still 0, you are likely using the incorrect type of API or using the API key incorrectly.
