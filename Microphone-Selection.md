@@ -1,7 +1,9 @@
-##Is it necessary?
+## Is it necessary?
+
 JARVIS uses the Java Sound API to record audio. By default, the Microphone Class (and, consequently, all subclasses) will use the Default System Microphone as determined by the JRE implementation. As such, in 99% of scenarios, selecting the microphone is unnecessary. If you ever do want to select a microphone (due to say a specific implementation on Linux or adding a front end feature for the end user), just use these easy steps to do so.
 
-##Basics
+## Basics
+
 The a TargetDataLine is a stream of audioData from an audio input device. The AudioSystem provides the default TargetDataLine based off which microphone can support the specified audio format and the default system microphone. To generate a TargetDataLine from a specific audio source, one has to use a Line.Info to specify where the TargetDataLine should originate from. Here is some code to generate a TargetDataLine from that info.
 
 	public static TargetDataLine getTargetDataLine(Line.Info lineInfo){
@@ -15,7 +17,8 @@ The a TargetDataLine is a stream of audioData from an audio input device. The Au
 To set the TargetDataLine for the Microphone class or any subclasses use. `Microphone.setTargetDataLine(TargetDataLine);`
 The following section will cover how to determine what the LineInfo of the specified data is. 
 
-##Enumerating the Microphones
+## Enumerating the Microphones
+
 First, if you are selecting a specific microphone, you will need to know the properties of said microphone. Here is the basic code to list all the Microphones properties. Doing so well allow you to manually grab the data from the Microphone in a format the hardware supports. You cannot get a higher sampling rate than the Microphone allows for instance. Here is some code fragments that will print out the properties of all the lines available on your system.  
 
 		//Enumerates all available microphones
@@ -45,7 +48,8 @@ The way most operating systems handle the Audio Device is by using it's name (sp
 
 ***
 
-##Front End Transformation
+## Front End Transformation
+
 There are several manners to present this data to the user. I would recommend using a HashMap and then adding the KeySet() to a non-editable ComboBox. Then add a itemListener to change the TargetDataLine using `Microphone.setTargetDataLine(TargetDataLine)`. Here is a method that generates the HashMap.
 
 	/**
@@ -70,7 +74,8 @@ There are several manners to present this data to the user. I would recommend us
 Such a hashmap simplifies the microphone selection process for the end user. Feel free to add any implementations of microphone selection processes to this wiki.
 
 
-##Alternative Front End Transformation Example
+## Alternative Front End Transformation Example
+
 The following is an example of an extension of the JPanel which allows the user to choose a specific mixer. The TargetDataLine can then be obtained from the mixer. Instead of using a JCombobox, this JPanel uses radio buttons. 
      
      /**
